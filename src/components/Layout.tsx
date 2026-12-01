@@ -26,6 +26,7 @@ export default function Layout() {
       <div className="flex min-h-0 flex-1">
         <Sidebar
           role={user.role}
+          isItAdmin={user.isItAdmin}
           mobileOpen={mobileSidebarOpen}
           onClose={() => setMobileSidebarOpen(false)}
         />

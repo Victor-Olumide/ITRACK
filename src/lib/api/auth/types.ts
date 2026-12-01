@@ -22,6 +22,7 @@ export interface AuthenticatedUser {
   fullName: string;
   email: string;
   role: UserRole;
+  isItAdmin: boolean;
   organizationId: string;
   organization: OrganizationInfo;
   departmentId: string;

@@ -32,6 +32,7 @@ import type {
   TicketApiAttachment,
 } from "../lib/api/tickets/types";
 import { getApiErrorMessage } from "../lib/api/error-message";
+import { hasRole } from "../utils/role-access";
 import {
   PRIORITY_SELECTED_CLASS,
   TICKET_PRIORITY_OPTIONS,
@@ -355,7 +356,7 @@ function TicketDetails({
   error?: string;
 }) {
   const { user } = useAuth();
-  const isAdmin = user?.role === "IT Admin";
+  const isAdmin = user ? hasRole(user, "IT Admin") : false;
 
   const {
     data: usersData,
@@ -387,7 +388,7 @@ function TicketDetails({
 
   if (!ticket) return null;
 
-  const isStaff = user?.role === "Technician" || user?.role === "IT Admin";
+  const isStaff = user?.role === "Technician" || (user ? hasRole(user, "IT Admin") : false);
   const canWorkTicket = isStaff && ticket.assigneeId === user?.id;
   const canResolveTicket = ticket.status === "In progress" && canWorkTicket;
 

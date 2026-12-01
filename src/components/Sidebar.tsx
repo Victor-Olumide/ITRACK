@@ -135,6 +135,7 @@ const ROLE_NAV_GROUPS: Partial<Record<UserRole, NavigationGroup[]>> = {
 interface NavigationProps {
   onNavigate?: () => void
   role: UserRole
+  isItAdmin: boolean
   collapsed?: boolean
   onToggleCollapse?: () => void
 }
@@ -142,12 +143,13 @@ interface NavigationProps {
 function Navigation({
   onNavigate,
   role,
+  isItAdmin,
   collapsed = false,
   onToggleCollapse,
 }: NavigationProps) {
   const unassignedTicketsQuery = useGetTicketsQuery(
     { assigneeId: 'unassigned', page: 1, pageSize: 1 },
-    { skip: role === 'Employee' || role === 'Department Head' || role === 'Security' },
+    { skip: role === 'Employee' || (role === 'Department Head' && !isItAdmin) || role === 'Security' },
   )
 
   const unassignedTickets = unassignedTicketsQuery.data?.total ?? 0
@@ -166,7 +168,10 @@ function Navigation({
     ),
   }))
 
-  const groups = ROLE_NAV_GROUPS[role] ?? adminGroups
+  const roleGroups = ROLE_NAV_GROUPS[role] ?? []
+  const groups = isItAdmin
+    ? [...adminGroups, ...roleGroups]
+    : ROLE_NAV_GROUPS[role] ?? adminGroups
 
   return (
     <nav
@@ -293,6 +298,7 @@ function Navigation({
 interface SidebarContentProps {
   onNavigate?: () => void
   role: UserRole
+  isItAdmin: boolean
   collapsed?: boolean
   onToggleCollapse?: () => void
 }
@@ -300,12 +306,13 @@ interface SidebarContentProps {
 function SidebarContent({
   onNavigate,
   role,
+  isItAdmin,
   collapsed = false,
   onToggleCollapse,
 }: SidebarContentProps) {
   const isEmployee = role === 'Employee'
   const dashboardQuery = useGetDashboardSummaryQuery(undefined, {
-    skip: isEmployee || role === 'Security' || collapsed,
+    skip: (isEmployee && !isItAdmin) || role === 'Security' || collapsed,
   })
   const slaGoal = dashboardQuery.data?.slaGoal
 
@@ -314,6 +321,7 @@ function SidebarContent({
       <Navigation
         onNavigate={onNavigate}
         role={role}
+        isItAdmin={isItAdmin}
         collapsed={collapsed}
         onToggleCollapse={onToggleCollapse}
       />
@@ -365,12 +373,14 @@ interface SidebarProps {
   mobileOpen?: boolean
   onClose?: () => void
   role?: UserRole
+  isItAdmin?: boolean
 }
 
 export default function Sidebar({
   mobileOpen = false,
   onClose,
   role = 'IT Admin',
+  isItAdmin = false,
 }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false)
 
@@ -387,6 +397,7 @@ export default function Sidebar({
       >
         <SidebarContent
           role={role}
+          isItAdmin={isItAdmin}
           collapsed={collapsed}
           onToggleCollapse={toggleCollapse}
         />
@@ -416,6 +427,7 @@ export default function Sidebar({
             <SidebarContent
               onNavigate={onClose}
               role={role}
+              isItAdmin={isItAdmin}
             />
           </div>
         </DrawerContent>

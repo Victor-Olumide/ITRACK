@@ -87,7 +87,7 @@ export default function Notifications() {
         ) : (
           <ul className="divide-y divide-[#eef1f7]">
             {items.map((item) => {
-              const path = notificationPath(item.link, role)
+              const path = notificationPath(item.link, role, Boolean(user?.isItAdmin))
               return (
                 <li key={item.id} className="flex flex-wrap items-start gap-3 px-4 py-3.5 sm:flex-nowrap">
                   <span className={`mt-1.5 size-2 shrink-0 rounded-full ${item.readAt ? 'bg-slate-200' : 'bg-[#3155ff]'}`} aria-hidden="true" />

@@ -6,6 +6,7 @@ import { useAuth } from '../contexts/AuthContext'
 import Dropdown from '../components/Dropdown'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../components/ui/dialog'
 import { getApiErrorMessage } from '../lib/api/error-message'
+import { hasRole } from '../utils/role-access'
 import { useGetAssetModelsQuery } from '../lib/api/assets/assets-api'
 import ModelUploadForm from '../components/ModelUploadForm'
 import type { AssetModelRecord, AssetType } from '../lib/api/assets/types'
@@ -23,7 +24,7 @@ const TYPE_OPTIONS = (Object.keys(TYPE_LABELS) as AssetType[]).map((value) => ({
 
 export default function ModelLibrary() {
   const { user } = useAuth()
-  const isAdmin = user?.role === 'IT Admin'
+  const isAdmin = user ? hasRole(user, 'IT Admin') : false
   const [type, setType] = useState<AssetType | ''>('')
   const [adding, setAdding] = useState(false)
   const [editing, setEditing] = useState<AssetModelRecord | null>(null)

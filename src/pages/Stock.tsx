@@ -8,6 +8,7 @@ import DatePicker from '../components/DatePicker'
 import { useToast } from '@/hooks/use-toast'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../components/ui/dialog'
 import { getApiErrorMessage } from '../lib/api/error-message'
+import { hasRole } from '../utils/role-access'
 import {
   useAdjustStockMutation,
   useCreateStockItemMutation,
@@ -44,7 +45,7 @@ function StatusPill({ item }: { item: StockItem }) {
 
 export default function Stock() {
   const { user } = useAuth()
-  const isAdmin = user?.role === 'IT Admin'
+  const isAdmin = user ? hasRole(user, 'IT Admin') : false
   const [kind, setKind] = useState<StockKind | ''>('')
   const [search, setSearch] = useState('')
   const [lowOnly, setLowOnly] = useState(false)

@@ -10,6 +10,7 @@ import { useFallbackSrc } from '../hooks/use-fallback-src'
 import Dropdown from '../components/Dropdown'
 import DeviceViewToggle from '../components/DeviceViewToggle'
 import ModelViewer from '../components/ModelViewer'
+import { hasRole } from '../utils/role-access'
 
 const CONDITION_LABELS: Record<AssetCondition, string> = {
   NEW: 'New',
@@ -190,7 +191,7 @@ export default function DeviceDetailsPage({ basePath = '/devices' }: { basePath?
           )}
         </section>
 
-        {(user?.role === 'IT Admin' || user?.role === 'Technician') && asset.condition !== 'RETIRED' && (
+        {(Boolean(user && hasRole(user, 'IT Admin')) || user?.role === 'Technician') && asset.condition !== 'RETIRED' && (
           <section className="mt-4 rounded-2xl border border-[#e9edf6] bg-white p-5">
             <h2 className="text-sm font-bold text-[#202844]">Supported asset actions</h2>
             <div className="mt-3 flex flex-wrap items-end gap-3">
@@ -206,7 +207,7 @@ export default function DeviceDetailsPage({ basePath = '/devices' }: { basePath?
                   />
                 </div>
               </label>
-              {user.role === 'IT Admin' && (
+              {user && hasRole(user, 'IT Admin') && (
                 <button type="button" disabled={retireState.isLoading} onClick={() => void retire()} className="rounded-full border border-red-200 px-4 py-2.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50">
                   {retireState.isLoading ? 'Retiring…' : 'Retire asset'}
                 </button>

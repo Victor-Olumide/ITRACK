@@ -67,11 +67,15 @@ export default function Topbar({ onMenuClick, user, role }: TopbarProps) {
   const profileMenuRef = useRef<HTMLDivElement>(null);
   const profileButtonRef = useRef<HTMLButtonElement>(null);
 
-  const ticketsPath = pathsForRole(role).tickets;
+  const isItAdmin = Boolean(user?.isItAdmin)
+  const adminAccess = role === "IT Admin" || isItAdmin
+  const ticketsPath = adminAccess
+    ? "/tickets"
+    : pathsForRole(role).tickets;
 
-  const ticketsLabel = role === "IT Admin" ? "Tickets" : "My tickets";
-  const settingsPath = pathsForRole(role).settings;
-  const homePath = homePathForRole(role);
+  const ticketsLabel = adminAccess ? "Tickets" : "My tickets";
+  const settingsPath = adminAccess ? "/settings" : pathsForRole(role).settings;
+  const homePath = homePathForRole(role, adminAccess);
 
   useEffect(() => {
     if (!profileMenuOpen) return;
@@ -209,9 +213,8 @@ export default function Topbar({ onMenuClick, user, role }: TopbarProps) {
           </span>
         </Link>
 
-        <GlobalSearch role={role} />
-
-        <NotificationBell role={role} />
+        <GlobalSearch role={role} isItAdmin={adminAccess} />
+        <NotificationBell role={role} isItAdmin={isItAdmin} />
 
         <div className="relative shrink-0" ref={profileMenuRef}>
           <button
@@ -233,7 +236,9 @@ export default function Topbar({ onMenuClick, user, role }: TopbarProps) {
                 {user?.name}
               </p>
               <p className="mt-0.5 text-[10px] text-slate-400">
-                {user?.role}
+                {user?.isItAdmin && user.role !== "IT Admin"
+                  ? `${user.role} · IT Admin`
+                  : user?.role}
               </p>
             </div>
 

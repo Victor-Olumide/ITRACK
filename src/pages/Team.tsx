@@ -68,6 +68,7 @@ interface DirectoryUser {
   staffId: string;
   department: string;
   role: DisplayUserRole;
+  isItAdmin: boolean;
   isActive: boolean;
 }
 
@@ -121,6 +122,7 @@ export default function Team({ showCreateForm = false }) {
         staffId: user.staffId,
         department: user.department.name,
         role: apiRoleLabels[user.role],
+        isItAdmin: user.isItAdmin,
         isActive: user.isActive,
       })) ?? [];
   const filteredUsers = allUsers.filter((user) => {
@@ -396,6 +398,11 @@ export default function Team({ showCreateForm = false }) {
                       >
                         {user.role}
                       </span>
+                      {user.isItAdmin && user.role !== "IT Admin" && (
+                        <span className="ml-1 rounded-full bg-violet-50 px-2.5 py-1 text-[9px] font-semibold text-violet-700">
+                          IT Admin access
+                        </span>
+                      )}
                     </td>
                     <td className="px-5 py-3.5 text-xs font-medium text-emerald-700">
                       {"isActive" in user && user.isActive === false

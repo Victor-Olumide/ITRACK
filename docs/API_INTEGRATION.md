@@ -17,6 +17,8 @@ Use the running server's controller, DTO, service, and response types as the con
 
 All private access, role checks, organization scoping, ownership, validation, and workflow transitions are enforced by the server. Client-side route guards only control navigation.
 
+Authenticated-user responses include `isItAdmin`. A Department Head with this server-managed grant can use the IT Admin workspace and APIs while retaining Department Head routes; department data remains scoped to their assigned department. The flag defaults to `false` and must only be granted through authorized provisioning.
+
 `POST /auth/change-password` requires the authenticated user's `currentPassword` and a `newPassword` (8–128 characters). A successful change revokes all refresh sessions, invalidates the associated access tokens immediately, and clears the current session cookies; the user must sign in again on each device.
 
 `PATCH /auth/me` updates the authenticated user's display name. IT Admins can update a user's display name and role through `PATCH /users/:id`; the server enforces organization scope and prevents changing the acting administrator's own role.

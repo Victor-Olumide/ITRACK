@@ -18,7 +18,7 @@ function useDebouncedValue(value: string, delay: number) {
   return debounced;
 }
 
-export default function GlobalSearch({ role }: { role: UserRole }) {
+export default function GlobalSearch({ role, isItAdmin = false }: { role: UserRole; isItAdmin?: boolean }) {
   const navigate = useNavigate();
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -58,9 +58,9 @@ export default function GlobalSearch({ role }: { role: UserRole }) {
     return () => { document.removeEventListener('pointerdown', onPointerDown); document.removeEventListener('keydown', onKeyDown); };
   }, []);
 
-  const ticketPath = role === 'Employee' ? '/employee/tickets' : role === 'Department Head' ? '/department/tickets' : role === 'Technician' ? '/technician/tickets' : '/tickets';
-  const deviceBase = role === 'Employee' ? '/employee/devices' : role === 'Department Head' ? '/department/assets' : role === 'Technician' ? '/technician/devices' : '/devices';
-  const peoplePath = role === 'Department Head' ? '/department/employees' : '/people';
+  const ticketPath = isItAdmin ? '/tickets' : role === 'Employee' ? '/employee/tickets' : role === 'Department Head' ? '/department/tickets' : role === 'Technician' ? '/technician/tickets' : '/tickets';
+  const deviceBase = isItAdmin ? '/devices' : role === 'Employee' ? '/employee/devices' : role === 'Department Head' ? '/department/assets' : role === 'Technician' ? '/technician/devices' : '/devices';
+  const peoplePath = isItAdmin ? '/people' : role === 'Department Head' ? '/department/employees' : '/people';
 
   const select = (result: typeof results[number]) => {
     const path = result.type === 'ticket'

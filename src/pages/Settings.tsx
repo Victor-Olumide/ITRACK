@@ -39,7 +39,7 @@ function PinInput({ id, label, value, onChange }: { id: string; label: string; v
 }
 
 /** D17 "My signature": goes on every gate pass the user issues or signs for. */
-function SignatureSection({ role }: { role: string }) {
+function SignatureSection({ role, isItAdmin }: { role: string; isItAdmin: boolean }) {
   const signatureQuery = useGetMySignatureQuery()
   const [save, saveState] = useSaveMySignatureMutation()
   const [remove, removeState] = useRemoveMySignatureMutation()
@@ -52,7 +52,7 @@ function SignatureSection({ role }: { role: string }) {
 
   const hasPin = signatureQuery.data?.hasPin ?? false
   const current = signatureQuery.data?.signature ?? null
-  const issuesPasses = role === 'IT Admin' || role === 'Technician'
+  const issuesPasses = role === 'IT Admin' || isItAdmin || role === 'Technician'
 
   const reset = () => {
     setDrawn(null)
@@ -188,7 +188,7 @@ export default function Settings() {
       </header>
 
       <div className="mt-5 flex max-w-5xl flex-col gap-4">
-        <SignatureSection role={user?.role ?? 'Employee'} />
+        <SignatureSection role={user?.role ?? 'Employee'} isItAdmin={Boolean(user?.isItAdmin)} />
 
         <section className="rounded-2xl border border-[#e9edf6] bg-white p-5 sm:p-6">
           <h2 className="text-base font-bold text-[#111a38]">Account</h2>
@@ -196,7 +196,7 @@ export default function Settings() {
             {[
               ['Full name', user?.name],
               ['Email', user?.email],
-              ['Role', user?.role],
+              ['Role', user?.isItAdmin && user.role !== 'IT Admin' ? `${user.role} · IT Admin` : user?.role],
               ['Department', user?.department],
               ['Staff ID', user?.staffId],
             ].map(([label, value]) => (
@@ -208,7 +208,7 @@ export default function Settings() {
           </dl>
         </section>
 
-        <NotificationPreferencesSection role={user?.role ?? 'Employee'} />
+        <NotificationPreferencesSection role={user?.role ?? 'Employee'} isItAdmin={Boolean(user?.isItAdmin)} />
         {/* TODO(v2): Desktop start-up preferences (D17) belong to the desktop app. */}
       </div>
     </main>
@@ -223,11 +223,11 @@ const PREFERENCE_OPTIONS: Array<{ key: keyof NotificationPreferences; label: str
 ]
 
 // W19: choose which in-app notifications to receive. Account notices always arrive.
-function NotificationPreferencesSection({ role }: { role: UserRole }) {
+function NotificationPreferencesSection({ role, isItAdmin }: { role: UserRole; isItAdmin: boolean }) {
   const toast = useToast()
   const query = useGetNotificationPreferencesQuery()
   const [update, updateState] = useUpdateNotificationPreferencesMutation()
-  const options = PREFERENCE_OPTIONS.filter((option) => !option.roles || option.roles.includes(role))
+  const options = PREFERENCE_OPTIONS.filter((option) => !option.roles || option.roles.includes(role) || (isItAdmin && option.roles.includes('IT Admin')))
 
   const toggle = async (key: keyof NotificationPreferences, value: boolean) => {
     try {

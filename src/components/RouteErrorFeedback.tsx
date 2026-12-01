@@ -20,7 +20,7 @@ export default function RouteErrorFeedback({ status: statusProp }: { status?: nu
     title: status >= 500 ? 'The service is temporarily unavailable.' : 'The request could not be completed.',
     message: 'Please try again or return to your workspace.',
   }
-  const homePath = user ? homePathForRole(user.role) : '/login'
+  const homePath = user ? homePathForRole(user.role, user.isItAdmin) : '/login'
   const isAuthError = status === 401
 
   return (

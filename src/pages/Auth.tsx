@@ -61,7 +61,7 @@ function LoginForm() {
     setIsSubmitting(true)
     try {
       const user = await login(email, password)
-      navigate(homePathForRole(user.role), { replace: true })
+      navigate(homePathForRole(user.role, user.isItAdmin), { replace: true })
     } catch (loginError) {
       setError(getLoginErrorMessage(loginError))
     } finally {

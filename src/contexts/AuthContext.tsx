@@ -64,6 +64,7 @@ function toPublicUser(user: AuthenticatedUser): PublicUser {
     name: user.fullName,
     email: user.email,
     role: roleFromApi[user.role],
+    isItAdmin: user.isItAdmin,
     department: user.department.name,
     staffId: user.staffId,
     ...(user.phone ? { phone: user.phone } : {}),
@@ -79,7 +80,8 @@ function isUnauthorizedError(error: unknown): boolean {
   )
 }
 
-export function homePathForRole(role: UserRole) {
+export function homePathForRole(role: UserRole, isItAdmin = false) {
+  if (isItAdmin) return '/'
   if (role === 'Department Head') return '/department'
   if (role === 'Technician') return '/technician'
   if (role === 'Employee') return '/employee'
@@ -146,7 +148,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [updateProfileRequest] = useUpdateProfileMutation()
 
   const usersQuery = useGetUsersQuery(undefined, {
-    skip: sessionUser?.role !== 'IT_ADMIN',
+    skip: sessionUser?.role !== 'IT_ADMIN' && !sessionUser?.isItAdmin,
   })
   const sessionUserId = sessionUser?.id
 

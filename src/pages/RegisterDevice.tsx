@@ -27,6 +27,7 @@ import type {
 import ModelViewer from '../components/ModelViewer';
 import ModelUploadForm from '../components/ModelUploadForm';
 import { Dialog, DialogContent } from '../components/ui/dialog';
+import { hasRole } from '../utils/role-access';
 
 interface RegisterDevicePageProps {
   basePath?: string;
@@ -122,7 +123,7 @@ export default function RegisterDevicePage({
   } = useGetAssetModelsQuery(form.type);
 
   const usersQuery = useGetUsersQuery(undefined, {
-    skip: user?.role !== 'IT Admin',
+    skip: !user || !hasRole(user, 'IT Admin'),
   });
   const assignableUsers = (usersQuery.data?.users ?? []).filter(
     (candidate) => candidate.isActive && candidate.role !== 'SECURITY',
@@ -583,7 +584,7 @@ export default function RegisterDevicePage({
                 </div>
               </label>
 
-              {user?.role === 'IT Admin' && (
+              {user && hasRole(user, 'IT Admin') && (
               <label className={labelClass}>
                 Assigned to <span className="font-normal text-slate-400">(optional)</span>
                 <div className="mt-1">

@@ -57,6 +57,8 @@ The UI requires a server-authenticated user and checks role access for each work
 
 Department Heads can view their department's employees and assigned assets, and use the department-scoped ticket workspace. The server enforces department and organization scope; the client route guard is navigation UX only. Seeded Department Head accounts use the `@abuad.edu.ng` domain.
 
+A Department Head can also be explicitly granted IT Admin access by the server while retaining their Department Head role, department scope, and both workspaces. This elevated permission is enforced by the server and defaults off for all users.
+
 Device registration uses searchable shared controls for available asset tags, shared date pickers, optional catalogue selection, optional IT-admin assignment, and `customType` for Other devices. Manual manufacturer/model values are preserved when switching modes. Local category images are used when no asset or catalogue image exists, and 3D model code loads only after an explicit preview click.
 
 The client does not use mock records or session-only demo mutations for application data. Location management is not yet available; its route is disabled and marked for v2 until a persistent server API exists. Ticket overdue status is server-provided from the organization's SLA targets; the client does not invent SLA progress.

@@ -13,7 +13,7 @@ import {
 import { notificationPath } from '@/lib/api/notifications/notification-links'
 import { notificationsPagePath, timeAgo } from './notification-format'
 
-export default function NotificationBell({ role }: { role: UserRole }) {
+export default function NotificationBell({ role, isItAdmin = false }: { role: UserRole; isItAdmin?: boolean }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
@@ -41,7 +41,7 @@ export default function NotificationBell({ role }: { role: UserRole }) {
 
   const openItem = (item: AppNotification) => {
     if (!item.readAt) void markRead(item.id)
-    const path = notificationPath(item.link, role)
+    const path = notificationPath(item.link, role, isItAdmin)
     setOpen(false)
     if (path) navigate(path)
   }

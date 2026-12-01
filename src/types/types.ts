@@ -16,6 +16,7 @@ export interface PublicUser {
   name: string
   email: string
   role: UserRole
+  isItAdmin: boolean
   department: string
   staffId: string
   phone?: string

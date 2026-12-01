@@ -6,6 +6,7 @@ import Logo from '../components/Logo'
 
 import type { ReactNode } from 'react'
 import type { UserRole } from '../types/types'
+import { hasRole } from '../utils/role-access'
 
 interface RequireAuthProps {
   roles: UserRole[]
@@ -72,10 +73,10 @@ export default function RequireAuth({
     )
   }
 
-  if (!roles.includes(user.role)) {
+  if (!roles.some((role) => hasRole(user, role))) {
     return (
       <Navigate
-        to={homePathForRole(user.role)}
+        to={homePathForRole(user.role, user.isItAdmin)}
         replace
       />
     )

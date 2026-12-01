@@ -71,7 +71,7 @@ function LoginRoute() {
   }
 
   return user
-    ? <Navigate to={homePathForRole(user.role)} replace />
+    ? <Navigate to={homePathForRole(user.role, user.isItAdmin)} replace />
     : <Suspense fallback={<SessionSplash />}><Auth /></Suspense>
 }
 
