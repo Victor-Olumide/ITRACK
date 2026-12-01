@@ -57,7 +57,7 @@ The UI requires a server-authenticated user and checks role access for each work
 
 Department Heads can view their department's employees and assigned assets, and use the department-scoped ticket workspace. The server enforces department and organization scope; the client route guard is navigation UX only. Seeded Department Head accounts use the `@abuad.edu.ng` domain.
 
-A Department Head can also be explicitly granted IT Admin access by the server while retaining their Department Head role, department scope, and both workspaces. This elevated permission is enforced by the server and defaults off for all users.
+The current head of the Information Technology department (code `IT`) receives both IT Admin and Department Head workspaces. Other department heads retain only their existing department-scoped workspace. The server derives combined access from the department's current head link.
 
 Device registration uses searchable shared controls for available asset tags, shared date pickers, optional catalogue selection, optional IT-admin assignment, and `customType` for Other devices. Manual manufacturer/model values are preserved when switching modes. Local category images are used when no asset or catalogue image exists, and 3D model code loads only after an explicit preview click.
 

@@ -17,7 +17,7 @@ Use the running server's controller, DTO, service, and response types as the con
 
 All private access, role checks, organization scoping, ownership, validation, and workflow transitions are enforced by the server. Client-side route guards only control navigation.
 
-Authenticated-user responses include `isItAdmin`. A Department Head with this server-managed grant can use the IT Admin workspace and APIs while retaining Department Head routes; department data remains scoped to their assigned department. The flag defaults to `false` and must only be granted through authorized provisioning.
+Authenticated-user responses include `isItAdmin`, derived by the server only when the user has the `DEPARTMENT_HEAD` role and is the current head of the department with code `IT`. This user can access both workspaces; other Department Heads do not receive IT Admin access. The entitlement follows the department's current head link and is not client- or user-editable.
 
 `POST /auth/change-password` requires the authenticated user's `currentPassword` and a `newPassword` (8–128 characters). A successful change revokes all refresh sessions, invalidates the associated access tokens immediately, and clears the current session cookies; the user must sign in again on each device.
 
