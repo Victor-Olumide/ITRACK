@@ -15,6 +15,7 @@ export default function Dropdown({
   ariaLabel,
   searchable = false,
   searchPlaceholder = 'Search options',
+  size = 'default',
   children,
 }: {
   value: string
@@ -25,6 +26,7 @@ export default function Dropdown({
   ariaLabel?: string
   searchable?: boolean
   searchPlaceholder?: string
+  size?: 'default' | 'compact'
   children?: ReactNode
   className?: string
 }) {
@@ -62,7 +64,7 @@ export default function Dropdown({
   }
   return (
     <div ref={rootRef} className="relative">
-      <button type="button" onKeyDown={handleKeyDown} aria-haspopup="listbox" aria-expanded={open} aria-label={ariaLabel} disabled={disabled} onClick={() => { setOpen((current) => !current); setSearch(''); setHighlighted(0) }} className="flex h-10 w-full items-center justify-between gap-3 rounded-xl border border-[#e3e8f2] bg-white px-3 text-left text-sm text-slate-800 outline-none transition hover:border-blue-300 focus-visible:border-[#3155ff] focus-visible:ring-2 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-50">
+      <button type="button" onKeyDown={handleKeyDown} aria-haspopup="listbox" aria-expanded={open} aria-label={ariaLabel} disabled={disabled} onClick={() => { setOpen((current) => !current); setSearch(''); setHighlighted(0) }} className={`flex w-full items-center justify-between gap-2 border border-[#e3e8f2] bg-white text-left text-slate-800 outline-none transition hover:border-blue-300 focus-visible:border-[#3155ff] focus-visible:ring-2 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-50 ${size === 'compact' ? 'h-8 rounded-lg px-2.5 text-xs' : 'h-10 rounded-xl px-3 text-sm'}`}>
         <span className={selected ? '' : 'text-slate-400'}>{selected?.label ?? placeholder}</span>
         <ChevronDown size={16} className={`shrink-0 text-slate-400 transition ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>

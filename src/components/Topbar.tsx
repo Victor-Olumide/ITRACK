@@ -251,7 +251,7 @@ export default function Topbar({ onMenuClick, user, role }: TopbarProps) {
               id="profile-menu"
               className="absolute right-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white p-1 text-slate-900 shadow-lg shadow-slate-950/10"
             >
-              {ticketsPath && (
+              {role !== "Security" && ticketsPath && (
               <NavLink
                 to={ticketsPath}
                 onClick={() => setProfileMenuOpen(false)}

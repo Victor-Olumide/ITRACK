@@ -31,7 +31,7 @@ const PRIORITY_LABEL: Record<ServerTicketPriority, string> = {
 const EDITABLE_PRIORITIES = [...TICKET_PRIORITY_OPTIONS].reverse()
 const PRIORITY_OPTIONS = EDITABLE_PRIORITIES.map((option) => ({ value: option.value, label: option.label }))
 
-const input = 'h-10 w-full rounded-xl border border-[#d4daea] px-3 text-sm font-normal outline-none focus:border-[#3155ff] focus:ring-2 focus:ring-blue-100'
+const input = 'h-8 w-full rounded-lg border border-[#d4daea] px-2.5 text-xs font-normal outline-none focus:border-[#3155ff] focus:ring-2 focus:ring-blue-100'
 
 function formatMinutes(minutes: number | null) {
   if (minutes == null) return '—'
@@ -77,7 +77,7 @@ function CategoriesSection() {
           <Tags size={17} className="text-[#3155ff]" />
           <h2 id="categories-heading" className="text-base font-bold text-[#111a38]">Ticket categories</h2>
         </div>
-        <button type="button" onClick={() => setEditing('new')} className="rounded-full bg-[#3155ff] px-4 py-2 text-xs font-semibold text-white">Add category</button>
+        <button type="button" onClick={() => setEditing('new')} className="h-8 rounded-full bg-[#3155ff] px-3 text-xs font-semibold text-white">Add category</button>
       </div>
       <p className="mt-1 text-xs text-slate-500">Keywords help ITrack suggest a category while someone describes a problem. Categories used by tickets can be renamed but not deleted.</p>
       {query.isLoading ? (
@@ -159,8 +159,8 @@ function CategoryForm({ category, onDone }: { category: TicketCategory | null; o
       <label className="block text-xs font-semibold text-slate-600">Keywords<input value={keywords} onChange={(event) => setKeywords(event.target.value)} placeholder="toner, paper jam, scanner" className={`mt-1.5 ${input}`} /><span className="mt-1 block font-normal text-slate-400">Separate with commas.</span></label>
       {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>}
       <div className="flex justify-end gap-2">
-        <button type="button" onClick={onDone} className="rounded-full border border-[#dce2ef] px-4 py-2.5 text-xs font-semibold text-[#202844]">Cancel</button>
-        <button type="submit" disabled={busy} className="rounded-full bg-[#3155ff] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{busy ? 'Saving…' : 'Save'}</button>
+        <button type="button" onClick={onDone} className="h-8 rounded-full border border-[#dce2ef] px-3 text-xs font-semibold text-[#202844]">Cancel</button>
+        <button type="submit" disabled={busy} className="h-8 rounded-full bg-[#3155ff] px-3 text-xs font-semibold text-white disabled:opacity-50">{busy ? 'Saving…' : 'Save'}</button>
       </div>
     </form>
   )
@@ -235,21 +235,23 @@ function SlaForm({ targets }: { targets: SlaTarget[] }) {
     }
   }
 
+  const UNIT_OPTIONS = [{ value: 'h', label: 'hours' }, { value: 'd', label: 'days' }]
+
   return (
-    <form onSubmit={submit} className="mt-4 space-y-3">
-      <div className="grid grid-cols-[80px_1fr_1fr] gap-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+    <form onSubmit={submit} className="mt-3 space-y-2">
+      <div className="grid grid-cols-[72px_1fr_1fr] gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
         <span>Priority</span><span>First response</span><span>Resolve within</span>
       </div>
       {rows.map((row, index) => {
         const target = byPriority.get(row.priority)
         return (
-          <div key={row.priority} className="grid grid-cols-[80px_1fr_1fr] items-center gap-2">
+          <div key={row.priority} className="grid grid-cols-[72px_1fr_1fr] items-center gap-1.5">
             <div>
               <p className="text-sm font-semibold text-[#202844]">{PRIORITY_LABEL[row.priority]}</p>
               {target?.isDefault && <p className="text-[10px] text-slate-400">Default</p>}
             </div>
             {(['response', 'resolve'] as const).map((field) => (
-              <div key={field} className="flex gap-1">
+              <div key={field} className="flex min-w-0 gap-1">
                 <input
                   type="number"
                   min={0}
@@ -260,15 +262,13 @@ function SlaForm({ targets }: { targets: SlaTarget[] }) {
                   aria-label={`${PRIORITY_LABEL[row.priority]} ${field === 'response' ? 'first response' : 'resolution'} target`}
                   className={`${input} min-w-0 px-2`}
                 />
-                <select
+                <Dropdown
                   value={row[field].unit}
-                  onChange={(event) => setRow(index, field, { unit: event.target.value as Unit })}
+                  onChange={(value) => setRow(index, field, { unit: value as Unit })}
                   aria-label={`${PRIORITY_LABEL[row.priority]} ${field} unit`}
-                  className="h-10 rounded-xl border border-[#d4daea] bg-white px-1.5 text-xs"
-                >
-                  <option value="h">hours</option>
-                  <option value="d">days</option>
-                </select>
+                  size="compact"
+                  options={UNIT_OPTIONS}
+                />
               </div>
             ))}
           </div>
@@ -276,7 +276,7 @@ function SlaForm({ targets }: { targets: SlaTarget[] }) {
       })}
       {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>}
       <div className="flex justify-end">
-        <button type="submit" disabled={state.isLoading} className="rounded-full bg-[#3155ff] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{state.isLoading ? 'Saving…' : 'Save targets'}</button>
+        <button type="submit" disabled={state.isLoading} className="h-8 rounded-full bg-[#3155ff] px-3 text-xs font-semibold text-white disabled:opacity-50">{state.isLoading ? 'Saving…' : 'Save targets'}</button>
       </div>
     </form>
   )

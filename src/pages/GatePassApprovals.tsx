@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { Link } from 'react-router'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2, X } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../components/ui/dialog'
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from '../components/ui/drawer'
 import DatePicker from '../components/DatePicker'
 import PassStatePill from '../components/gate-pass/PassStatePill'
 import HandoverDialog from '../components/gate-pass/HandoverDialog'
@@ -166,13 +167,19 @@ function ReviewDialog({ pass, onClose }: { pass: GatePass; onClose: () => void }
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-start gap-3 pr-8">
+      <div className="relative flex flex-wrap items-start gap-3 pr-10">
         <div className="min-w-0 flex-1">
-          <DialogTitle>Review {pass.code}</DialogTitle>
-          <DialogDescription>
+          <DrawerTitle>Review {pass.code}</DrawerTitle>
+          <DrawerDescription>
             {pass.requester.fullName} · staff ID {pass.requester.staffId} · {pass.contactPhone ?? pass.requester.phone ?? 'no phone'} · {pass.requester.department.name}
-          </DialogDescription>
+          </DrawerDescription>
         </div>
+        <DrawerClose
+          aria-label="Close gate pass review"
+          className="absolute right-0 top-0 rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-[#3155ff]"
+        >
+          <X size={18} aria-hidden="true" />
+        </DrawerClose>
         <div role="radiogroup" aria-label="Pass type" className="flex rounded-full bg-[#EEF1F8] p-[3px]">
           {[
             { value: true, label: 'Returnable' },
@@ -560,11 +567,17 @@ export default function GatePassApprovals() {
         )}
       </section>
 
-      <Dialog open={Boolean(reviewing)} onOpenChange={(open) => !open && setReviewing(null)}>
-        <DialogContent className="max-w-[960px]">
-          {reviewing && <ReviewDialog key={reviewing.id} pass={reviewing} onClose={() => setReviewing(null)} />}
-        </DialogContent>
-      </Dialog>
+      <Drawer
+        swipeDirection="right"
+        open={Boolean(reviewing)}
+        onOpenChange={(open) => !open && setReviewing(null)}
+      >
+        <DrawerContent className="h-full w-full max-w-none rounded-l-2xl rounded-r-none border-l border-slate-200 bg-white p-0 sm:max-w-[960px]">
+          <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+            {reviewing && <ReviewDialog key={reviewing.id} pass={reviewing} onClose={() => setReviewing(null)} />}
+          </div>
+        </DrawerContent>
+      </Drawer>
 
       <Dialog open={Boolean(checkingIn)} onOpenChange={(open) => !open && setCheckingIn(null)}>
         <DialogContent className="max-w-2xl">
